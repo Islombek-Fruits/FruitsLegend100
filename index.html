@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Fruit Legends 100.0
+  </title>
+  <link href="./css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div id="hud">
+   <h2>
+    FRUIT LEGENDS 100.0
+   </h2>
+   <div id="stats">
+   </div>
+   <div id="money"></div>
+   <div id="fcBalance"></div>
+   <div id="worldStatus"></div>
+   <div id="weapon"></div>
+   <div id="hakiStatus"></div>
+   <div id="rageStatus"></div>
+   <div id="raidStatus"></div>
+   <p id="msg">
+   </p>
+  </div>
+  <div id="vitals">   <div class="bar">
+    <span id="hpText" class="barText"></span>
+    <i id="hp">
+    </i>
+   </div>
+   <div class="bar energy">
+    <span id="energyText" class="barText"></span>
+    <i id="energy">
+    </i>
+   </div>
+</div>
+  <div id="amirControls"><button id="toggleAmir">Вызвать Амира</button><button id="startAmirRace">Гонка с Амиром</button><div id="amirRaceStatus" hidden></div></div>
+  <div id="questPanel">
+    <h3>ЗАДАНИЕ</h3>
+    <p id="quest"></p>
+    <p id="questReward"></p>
+  </div>
+  <div id="shop" hidden>
+    <h2 id="shopTitle"></h2>
+    <div id="goods"></div>
+    <button id="closeShop">Закрыть</button>
+  </div>
+  <button id="openInventory">Инвентарь / Статы [I]</button>
+  <div id="inventory" hidden>
+    <h2>Инвентарь</h2>
+    <div id="items"></div>
+    <p id="fruitItem"></p>
+    <h2>Хранилище фруктов</h2>
+    <div id="storedFruits"></div>
+    <h2>Характеристики</h2>
+    <p id="points"></p>
+    <label>Количество очков <input id="statAmount" type="number" min="1" step="1" value="1"></label><div id="attributes"></div>
+    <h2>Раса</h2>
+    <p id="raceInfo"></p>
+    <label>Смена расы ($500, сброс до V1)
+      <select id="raceSelect">
+        <option>Человек</option>
+        <option>Акула</option>
+        <option>Кролик</option>
+        <option>Ангел</option>
+      </select>
+    </label>
+    <button id="evolveRace">Эволюция</button>
+    <h2>Рейды и пробуждение</h2>
+    <p id="fragments"></p>
+    <button id="startRaid">Начать рейд [700+]</button>
+    <button id="awaken">Пробудить фрукт</button>
+    <h2>Боевые стили</h2>
+    <div id="styles"></div>
+    <button id="closeInventory">Закрыть</button>
+  </div>
+  <button id="openPremium">Магазин FC</button>
+  <div id="premiumShop" class="newPanel" hidden>
+    <h2>Множители опыта, перманентные фрукты и скины</h2>
+    <p id="premiumBalance"></p>
+    <button id="closePremium">Закрыть</button>
+    <div id="premiumGoods"></div>
+  </div>
+  <div id="portalPanel" class="newPanel" hidden><h2>World Gateway — Врата мира</h2><p id="portalSea"></p><button id="closePortal">Отмена</button><div id="portalIslands"></div></div>
+  <div id="questDialog" class="newPanel" hidden><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="dialogChoices"></div><button id="closeDialog">До свидания</button></div>
+  <div id="fruitMenu" class="newPanel" hidden>
+    <h2 id="fruitMenuTitle"></h2>
+    <button id="eatFruit">Съесть</button>
+    <button id="dropFruit">Выкинуть</button>
+    <button id="storeFruit">В инвентарь</button>
+    <button id="cancelFruit">Отмена</button>
+  </div>
+  <button id="compass">🧭 Компас</button>
+  <div id="route" hidden></div>
+  <div id="hotbar"></div>
+  <div id="seaTravel">
+    <button data-sea="0">Море 1</button>
+    <button data-sea="1">Море 2 [700]</button>
+    <button data-sea="2">Море 3 [1500]</button>
+  </div>
+  <div id="targetHud" hidden>
+    <div id="targetName"></div>
+    <div class="targetTrack"><i id="targetHp"></i></div>
+  </div>
+  <div id="oceanEvent" hidden></div>
+  <div id="spawnNotice" hidden></div>
+  <div id="skills"></div>
+
+  <button id="openChallenges">Награды и коды</button>
+  <div id="challenges" class="newPanel" hidden>
+    <h2>Награды и достижения</h2>
+    <div id="challengeList"></div>
+    <label>Промокод <input id="promoCode" maxlength="32" placeholder="Введите код"></label>
+    <button id="redeemCode">Активировать</button>
+    <p>Новые коды: WINTER2026, SECRETISLAND, DRAGONKING, FREEFRUIT, NEWYEAR2027. Каждый код можно использовать один раз на аккаунт.</p>
+    <p id="challengeMessage"></p>
+    <button id="closeChallenges">Закрыть</button>
+  </div>
+  <button id="openTitles">Титулы</button><div id="titlesPanel" class="newPanel" hidden><h2>Титулы</h2><div id="titleList"></div><button id="closeTitles">Закрыть</button></div><button id="pauseButton">Настройки [P]</button>
+  <div id="mainMenu">
+    <section>
+      <small>THREE SEAS · LEVEL 2800</small>
+      <h1>FRUIT LEGENDS</h1>
+      <p>Три моря. Одна легенда.</p>
+      <label>Аккаунт <select id="profileSelect"></select></label>
+      <button id="newProfile">Создать аккаунт</button>
+      <button id="renameProfile">Переименовать аккаунт</button>
+      <p id="profileSummary"></p>
+      <button id="playButton">Играть</button>
+      <button id="resetProgress">Сбросить прогресс</button>
+      <label>Язык / Language <select id="language"><option value="ru">Русский</option><option value="en">English</option><option value="uz">O‘zbekcha</option></select></label><label>Графика <select id="quality"><option value="high">Высокая</option><option value="low">Низкая</option></select></label>
+      <label>Громкость <input id="volume" type="range" min="0" max="100" value="35"></label>
+      <label>Чувствительность мыши <input id="sensitivity" type="range" min="1" max="6" value="3"></label>
+      
+    </section>
+  </div>
+  <div id="loading" style="position:fixed;inset:0;display:grid;place-items:center;background:#102238;color:white;z-index:100;font:20px Arial;text-align:center">Загрузка игры… Подключение 3D-движка…</div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+  <script src="./js/game.js">
+  </script>
+ </body>
+</html>

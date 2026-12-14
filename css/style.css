@@ -1,0 +1,309 @@
+* {
+    box-sizing:border-box
+}
+
+body {
+    margin:0;
+    overflow:hidden;
+    font:16px Arial;
+    color:white;
+    background:#80caff
+}
+
+canvas {
+    display:block
+}
+
+#hud {
+    position:absolute;
+    top:18px;
+    left:18px;
+    width:310px;
+    background:#102238dc;
+    padding:16px;
+    border:1px solid #ffffff55;
+    border-radius:12px;
+    pointer-events:none
+}
+
+h2 {
+    margin:0 0 12px;
+    color:#ffda76
+}
+
+.bar {
+    height:12px;
+    background:#26394b;
+    margin:8px 0;
+    border-radius:8px;
+    overflow:hidden
+}
+
+.bar i {
+    display:block;
+    height:100%;
+    background:#43db79
+}
+
+.energy i {
+    background:#48baff
+}
+
+#help {
+    position:absolute;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    background:#102238dc;
+    padding:12px;
+    border-radius:8px;
+    pointer-events:none
+}
+
+#msg {
+    color:#ffda76;
+    margin-bottom:0
+}
+
+
+
+#hud, #help { z-index: 2; }
+
+#money { color: #75ef91; font-size: 26px; font-weight: bold; margin: 12px 0; }
+#questPanel { position: absolute; z-index: 2; left: 18px; top: 48%; width: 270px; background: #102238dc; padding: 16px; border-radius: 12px; pointer-events: none; }
+#questPanel h3 { margin: 0; color: #ffda76; }
+#shop { position: absolute; z-index: 10; top: 35%; left: 50%; transform: translateX(-50%); background: #102238; padding: 24px; border-radius: 12px; min-width: 280px; }
+#shop button { display: block; width: 100%; margin: 10px 0; padding: 12px; cursor: pointer; }
+
+#openInventory {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    z-index: 3;
+    padding: 12px;
+    cursor: pointer;
+}
+#inventory {
+    position: absolute;
+    z-index: 10;
+    top: 10%;
+    right: 18px;
+    background: #102238;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    max-height: 85vh;
+    overflow: auto;
+}
+#inventory button {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+#shop {
+    top: 12%;
+    max-height: 76vh;
+    overflow: auto;
+}
+#mapInfo {
+    position: absolute;
+    right: 18px;
+    top: 75px;
+    width: 220px;
+    background: #102238dc;
+    padding: 12px;
+    border-radius: 10px;
+    z-index: 2;
+    line-height: 1.6;
+    pointer-events: none;
+}
+
+#spawnNotice {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #16354a;
+    color: #ffdb70;
+    padding: 16px 24px;
+    border: 2px solid #ffdb70;
+    border-radius: 12px;
+    z-index: 5;
+    pointer-events: none;
+}
+#skills {
+    position: fixed;
+    right: 18px;
+    bottom: 110px;
+    white-space: pre-line;
+    line-height: 1.8;
+    background: #102238dc;
+    padding: 14px;
+    border-radius: 12px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.damageFloat {
+    position: fixed;
+    z-index: 4;
+    pointer-events: none;
+    color: #ffdc80;
+    font: bold 23px Arial;
+    text-shadow: 2px 2px 3px #000;
+    transform: translate(-50%, -50%);
+}
+#targetHud {
+    position: fixed;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    padding: 12px;
+    background: #102238e8;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 3;
+    pointer-events: none;
+}
+.targetTrack {
+    height: 9px;
+    margin-top: 8px;
+    background: #432c38;
+    border-radius: 6px;
+    overflow: hidden;
+}
+#targetHp {
+    display: block;
+    height: 100%;
+    background: #f45b58;
+}
+
+#seaTravel {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 12;
+    display: flex;
+    gap: 6px;
+}
+#seaTravel button {
+    padding: 8px;
+    cursor: pointer;
+}
+
+#miniMap {
+    position: fixed;
+    right: 16px;
+    top: 90px;
+    width: 180px;
+    height: auto;
+    border: 2px solid #a7d9ef;
+    border-radius: 12px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#mainMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #081c35ed, #125a73c9);
+    color: white;
+}
+#mainMenu[hidden] { display: none; }
+#mainMenu section {
+    width: min(420px, 85vw);
+    padding: 32px;
+    border: 1px solid #7ac5df;
+    border-radius: 20px;
+    background: #102238;
+    display: grid;
+    gap: 18px;
+    box-shadow: 0 20px 70px #0008;
+}
+#mainMenu h1 { color: #ffda76; font-size: 36px; margin: 0; }
+#mainMenu label { display: flex; justify-content: space-between; align-items: center; }
+#playButton { padding: 14px; background: #ffda76; color: #102238; font-weight: bold; cursor: pointer; }
+#pauseButton { position: fixed; bottom: 90px; right: 16px; z-index: 15; cursor: pointer; }
+
+#oceanEvent {
+    position: fixed;
+    top: 24%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #102b42ee;
+    color: #9fffe3;
+    border: 1px solid #58bfa9;
+    border-radius: 12px;
+    padding: 12px 20px;
+    pointer-events: none;
+    z-index: 8;
+}
+
+#openInventory {left:18px;right:auto;top:auto;bottom:105px;}
+#compass {position:fixed;right:18px;top:65px;z-index:4;padding:12px;}
+#route {position:fixed;right:18px;top:115px;background:#102238dd;padding:12px;z-index:4;}
+#hotbar {position:fixed;bottom:65px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:4;}
+#hotbar button {background:#102238;color:white;border:1px solid #839ab0;padding:12px;}
+#hotbar .selected {border:2px solid gold;}
+
+/* Новый интерфейс: фиолетовый, бирюзовый и золото. */
+#inventory, #shop, #mainMenu section, .newPanel {
+    background: #211638;
+    border: 1px solid #a68af1;
+    color: #f5edff;
+}
+#inventory button, #shop button, .newPanel button, #openPremium, #openInventory {
+    background: #493276;
+    color: #fff;
+    border: 1px solid #b6a0f5;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+}
+.newPanel button:disabled { opacity: .4; cursor: default; }
+.newPanel { position: fixed; z-index: 25; top: 15%; left: 50%; transform: translateX(-50%); width: min(560px, 90vw); max-height: 75vh; overflow: auto; padding: 24px; border-radius: 16px; }
+.newPanel button { display: block; width: 100%; margin: 6px 0; }
+#openPremium { position: fixed; left: 18px; bottom: 155px; z-index: 5; }
+#fcBalance { color: #6fffe0; font-weight: bold; }
+#eatFruit { background: #176b58; }
+#dropFruit { background: #923c56; }
+
+.bar { position: relative; height: 21px; }
+.barText { position: absolute; inset: 0; text-align: center; font: bold 13px/21px Arial; color: white; text-shadow: 0 1px 3px black; }
+.enemyHP { position: absolute; transform: translate(-50%, -100%); width: 92px; text-align: center; font: bold 12px/17px Arial; color: white; text-shadow: 0 1px 2px black; background: linear-gradient(to right,#b52b38 var(--hp),#293241 var(--hp)); border: 1px solid #ffffff88; border-radius: 4px; pointer-events: none; }
+.enemyHP[hidden] { display: none; }
+
+#mainMenu #resetProgress { background: #a52b40; color: white; border: 1px solid #e87989; }
+#mainMenu #resetProgress:hover { background: #c33750; }
+
+#worldStatus { color: #cceaff; font-size: 12px; margin: 5px 0; }
+
+.enemyHP { width: max-content; min-width: 120px; max-width: 240px; padding: 2px 5px; }
+
+#openChallenges {position:fixed;right:18px;top:110px;z-index:8;background:#48366f;color:#ffe6a0;}
+#challengeList {display:grid;gap:8px;margin:12px 0;}
+#challenges {max-height:85vh;overflow:auto;}
+#challenges input {max-width:100%;padding:8px;}
+
+#openTitles {position:fixed;right:18px;top:150px;z-index:8;background:#48366f;color:#ffe6a0;}
+
+#cinema { position:fixed; inset:0; z-index:100; border-top:9vh solid #090a10; border-bottom:12vh solid #090a10; display:flex; align-items:flex-end; justify-content:center; padding:25px; color:white; font:bold 22px Arial; text-shadow:0 2px 5px black; background:linear-gradient(transparent 70%,#0009); pointer-events:auto; }
+#cinema[hidden]{display:none;}
+
+#vitals {position:fixed;bottom:18px;left:18px;width:270px;z-index:4;pointer-events:none;}
+#vitals .bar {height:21px;position:relative;}
+#amirControls {position:fixed;right:18px;top:195px;z-index:8;display:flex;flex-direction:column;gap:6px;max-width:230px;}
+#amirControls button,#amirRaceStatus {background:#48366f;color:#ffe6a0;padding:9px;border:1px solid #a68af1;border-radius:6px;}
+#amirRaceStatus {white-space:pre-line;}
+
+
+/* Секретные квесты */
+#questReward { white-space: pre-line; color: #bfe8ff; line-height: 1.5; }
